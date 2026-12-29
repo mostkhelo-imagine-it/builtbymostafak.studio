@@ -1,10 +1,49 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { NavLink, Link } from "react-router-dom";
 import { useLocale } from "../i18n";
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
   const { t, href, alternateHref, locale } = useLocale();
+  const burgerRef = useRef(null);
+  const closeRef = useRef(null);
+  const menuRef = useRef(null);
+
+  /* While the mobile menu is open: Escape closes it, Tab stays inside it, and
+   * the page behind does not scroll. Focus returns to the menu button after. */
+  useEffect(() => {
+    if (!open) return;
+    const burger = burgerRef.current;
+    closeRef.current?.focus();
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const onKey = (e) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        return;
+      }
+      if (e.key !== "Tab" || !menuRef.current) return;
+      const items = menuRef.current.querySelectorAll("a, button");
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+      burger?.focus();
+    };
+  }, [open]);
 
   const items = [
     { to: href("/"), label: t.ui.nav.home, end: true },
@@ -38,14 +77,33 @@ export default function Nav() {
           </Link>
         </div>
 
-        <button className="bmk-burger" onClick={() => setOpen(true)} aria-label={t.ui.openMenu}>
+        <button
+          ref={burgerRef}
+          className="bmk-burger"
+          onClick={() => setOpen(true)}
+          aria-label={t.ui.openMenu}
+          aria-expanded={open}
+          aria-controls="bmk-mobile-menu"
+        >
           ≡
         </button>
       </nav>
 
       {open && (
-        <div className="bmk-mobile-menu">
-          <button className="bmk-mobile-close" onClick={() => setOpen(false)} aria-label={t.ui.closeMenu}>
+        <div
+          id="bmk-mobile-menu"
+          ref={menuRef}
+          className="bmk-mobile-menu"
+          role="dialog"
+          aria-modal="true"
+          aria-label={t.ui.menu}
+        >
+          <button
+            ref={closeRef}
+            className="bmk-mobile-close"
+            onClick={() => setOpen(false)}
+            aria-label={t.ui.closeMenu}
+          >
             ×
           </button>
           {items.map((it) => (

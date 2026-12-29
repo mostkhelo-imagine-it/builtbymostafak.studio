@@ -16,14 +16,6 @@ export default function Footer() {
         <Link className="bmk-btn" to={href("/contact")}>
           {f.cta}
         </Link>
-        <a
-          className="bmk-btn ghost"
-          href={t.servicesPage.toolUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {t.servicesPage.snapshot.cta}
-        </a>
       </div>
       <div className="legal-row">
         <Link to={href("/terms")}>{f.legal.terms}</Link>

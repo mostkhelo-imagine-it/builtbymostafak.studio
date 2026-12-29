@@ -10,6 +10,7 @@ export const ui = {
     contact: "Contact",
   },
   openMenu: "Open menu",
+  menu: "Menu",
   closeMenu: "Close menu",
   switchTo: "عربي",
   switchLabel: "التبديل إلى العربية",
@@ -82,15 +83,6 @@ export const servicesPage = {
   intro:
     "Some come at the beginning of an idea, others when things need to evolve. My role is to bring clarity, story, and structure to what you're creating.",
   cta: "Send Project Brief",
-  toolUrl: "https://clarity.builtbymostafak.studio",
-  snapshot: {
-    tag: "New · Begin on your own",
-    title: "The Clarity Snapshot",
-    copy:
-      "Not ready for the full work yet? Start here. The Clarity Snapshot is an automated AI tool I designed: a private, guided brainstorm that breaks your idea down and delivers a written conclusion, your essence, your core truth, and the single line that finally makes people say “now I see it.” Generated instantly, no human in the session.",
-    price: "US$15, one-time purchase.",
-    cta: "Begin your Clarity Snapshot",
-  },
 };
 
 export const about = {
@@ -161,15 +153,14 @@ export const notFound = {
   cta: "Back to the studio",
 };
 
-/* Site-wide policies. Adapted from the Clarity Snapshot's own policy pages so the
- * two read as one studio. Scope differs: nothing is sold on this site directly,
- * so payment and refund terms defer to the tool, which is where money changes
- * hands. Links use [label](/path) and resolve inside the current language. */
+/* Site-wide policies. Nothing is sold on this site directly; engagements are
+ * governed by their own written agreements. Links use [label](/path) and
+ * resolve inside the current language. */
 export const policies = {
   terms: {
     eyebrow: "Legal",
     title: "Terms of Service",
-    updated: "Last updated: 17 August 2026",
+    updated: "Last updated: 29 December 2026",
     intro:
       "These terms govern your use of builtbymostafak.studio (the \"Site\"), operated by Mostafa Khalil, sole proprietor, trading as builtbymostafaK© Creative Studio (\"the Studio,\" \"we,\" \"us\"), based in Egypt. By using the Site you agree to these terms.",
     sections: [
@@ -177,7 +168,6 @@ export const policies = {
         h: "The Site",
         body: [
           "This Site presents the Studio's work, approach, and services. It is informational. Engagements such as Clarity Sessions, Brand and Story Architecture, and Creative Direction are arranged individually and governed by the written agreement made for that engagement, not by this Site.",
-          "The Clarity Snapshot is a separate paid tool hosted at clarity.builtbymostafak.studio and carries its own terms, privacy, and refund policies, which apply to any purchase made there.",
         ],
       },
       {
@@ -217,7 +207,7 @@ export const policies = {
       {
         h: "Business identity",
         body: [
-          "This Site is operated by Mostafa Khalil, sole proprietor, trading as builtbymostafaK© Creative Studio, Egypt. Purchases of the Clarity Snapshot are sold and processed by Paddle.com Market Ltd as merchant of record.",
+          "This Site is operated by Mostafa Khalil, sole proprietor, trading as builtbymostafaK© Creative Studio, Egypt.",
         ],
       },
     ],
@@ -228,7 +218,7 @@ export const policies = {
   privacy: {
     eyebrow: "Legal",
     title: "Privacy Policy",
-    updated: "Last updated: 17 August 2026",
+    updated: "Last updated: 29 December 2026",
     intro:
       "This Site is operated by Mostafa Khalil, sole proprietor, trading as builtbymostafaK© Creative Studio (\"we,\" \"us\"), based in Egypt. This policy explains what we collect and how we handle it. We keep this deliberately minimal, because the studio runs on trust.",
     sections: [
@@ -249,12 +239,6 @@ export const policies = {
         h: "What you share in an engagement",
         body: [
           "Clients trust us with ideas at their earliest stage. Anything shared in the course of an engagement is treated as confidential and is not published, quoted, or shown to anyone else without permission.",
-        ],
-      },
-      {
-        h: "The Clarity Snapshot",
-        body: [
-          "The Clarity Snapshot is a separate tool at clarity.builtbymostafak.studio with its own privacy policy, because it involves a payment processor and an AI provider. If you use it, that policy applies to that session.",
         ],
       },
       {
@@ -279,29 +263,10 @@ export const policies = {
   refund: {
     eyebrow: "Legal",
     title: "Refund Policy",
-    updated: "Last updated: 17 August 2026",
+    updated: "Last updated: 29 December 2026",
     intro:
-      "Nothing is sold on this Site directly. This policy covers the Clarity Snapshot, our paid digital tool, and explains how payment works for studio engagements.",
+      "Nothing is sold on this Site directly. This policy explains how payment and cancellation work for studio engagements.",
     sections: [
-      {
-        h: "The Clarity Snapshot",
-        body: [
-          "The Clarity Snapshot is a digital service delivered instantly. We want you to feel it was worth it, and we stand behind it. If you complete a session and feel it genuinely did not help you, contact us within 14 days of purchase and we will arrange a full refund. No long forms, no interrogation.",
-          "Purchases are handled by Paddle.com, our merchant of record. Refunds are issued back to your original payment method through Paddle, typically within a few business days once approved. You can request a refund either by emailing us or by using the link on your Paddle receipt.",
-        ],
-      },
-      {
-        h: "Technical problems",
-        body: [
-          "If a technical fault prevented you from completing a session, whether the chat did not load, the session ended early, or you were charged twice, contact us and we will either restore your access or refund you promptly.",
-        ],
-      },
-      {
-        h: "Fair use",
-        body: [
-          "Because the value is delivered the moment you complete a session, we may decline repeated refund requests from the same person where the service was fully used and no fault occurred. This keeps the promise honest for everyone.",
-        ],
-      },
       {
         h: "Studio engagements",
         body: [
@@ -310,8 +275,7 @@ export const policies = {
       },
     ],
     related: "See also our [Terms of Service](/terms) and [Privacy Policy](/privacy).",
-    contactLabel: "Refund requests:",
-    contactNote: "Include the email you used at checkout so we can find your order.",
+    contactLabel: "Questions about payment:",
   },
 };
 
@@ -352,7 +316,7 @@ export const meta = {
   },
   "/refund": {
     title: "Refund Policy | builtbymostafaK©",
-    description: "The 14-day satisfaction promise for the Clarity Snapshot, and how payment works for studio engagements.",
+    description: "How payment and cancellation work for builtbymostafaK© studio engagements.",
   },
 };
 

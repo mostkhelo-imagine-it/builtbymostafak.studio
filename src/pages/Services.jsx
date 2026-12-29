@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import Reveal from "../components/Reveal";
-import SnapshotCard from "../components/SnapshotCard";
 import { useLocale } from "../i18n";
 
 export default function Services() {
@@ -39,8 +38,6 @@ export default function Services() {
           </Reveal>
         ))}
       </div>
-
-      <SnapshotCard snapshot={p.snapshot} toolUrl={p.toolUrl} className="spaced" />
 
       <Reveal>
         <div style={{ marginTop: 50 }}>

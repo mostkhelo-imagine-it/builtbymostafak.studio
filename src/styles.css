@@ -75,6 +75,13 @@
 .bmk-h2 { font-family: 'Fraunces', serif; font-weight: 400; font-size: clamp(28px, 3.6vw, 42px); margin: 14px 0 0; line-height: 1.2; }
 
 /* ---- reveal ---- */
+/* Keyboard focus: a clear brass outline on anything reached with Tab. Mouse
+ * clicks don't trigger :focus-visible, so the look stays clean for them. */
+.bmk a:focus-visible,
+.bmk button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
 .bmk-reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.9s ease, transform 0.9s ease; }
 .bmk-reveal.in { opacity: 1; transform: translateY(0); }
 @media (prefers-reduced-motion: reduce) {
@@ -298,19 +305,6 @@
 .bmk-service h3 { font-family: 'Fraunces', serif; font-weight: 400; font-size: 26px; margin: 0 0 12px; }
 .bmk-service p { color: var(--text2); font-size: 15.5px; line-height: 1.75; margin: 0; }
 .bmk-service .meta { font-family: var(--mono); font-size: 11px; color: var(--text2); letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.9; padding-top: 8px; }
-
-/* ---- clarity snapshot (links out to the tool subdomain) ---- */
-.bmk-snapshot {
-  padding: 36px 32px;
-  border: 1px solid var(--accent);
-  border-radius: 14px;
-  background: rgba(176,141,87,0.05);
-}
-.bmk-snapshot.spaced { margin-top: 64px; }
-.bmk-snapshot h3 { font-size: clamp(24px, 3.2vw, 32px); font-weight: 400; margin: 0 0 14px; }
-.bmk-snapshot .copy { color: var(--text2); max-width: 620px; line-height: 1.8; font-size: 16px; margin: 0; }
-.bmk-snapshot .price { margin: 14px 0 0; font-size: 15px; color: var(--text); }
-.bmk-snapshot .bmk-btn { margin-top: 22px; }
 
 /* ---- policy pages ---- */
 .bmk-policy { max-width: 780px; }
