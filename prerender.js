@@ -1,5 +1,7 @@
 import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
+import { createServer } from "vite";
+import react from "@vitejs/plugin-react";
 import * as en from "./src/content.en.js";
 import * as ar from "./src/content.ar.js";
 
@@ -49,8 +51,21 @@ export default function prerender() {
     name: "bmk-prerender",
     apply: "build",
     enforce: "post",
-    closeBundle() {
+    async closeBundle() {
       const outDir = resolve("dist");
+
+      /* Load the app in Node through Vite so each route can be rendered to
+       * real HTML. Its own config is skipped so this plugin does not re-run. */
+      const vite = await createServer({
+        configFile: false,
+        plugins: [react()],
+        appType: "custom",
+        logLevel: "error",
+        server: { middlewareMode: true, hmr: false },
+        // Pick react-router's ES module build in Node; its CommonJS one hides named exports.
+        ssr: { resolve: { externalConditions: ["module-sync"] } },
+      });
+      const { render } = await vite.ssrLoadModule("/src/entry-server.jsx");
       const template = readFileSync(resolve(outDir, "index.html"), "utf8");
       const urls = [];
 
@@ -85,9 +100,11 @@ export default function prerender() {
             `    <meta name="twitter:card" content="summary_large_image" />`,
           ].join("\n");
 
+          const body = render(url);
           const html = template
             .replace(/<html[^>]*>/, `<html lang="${locale}" dir="${dir}">`)
-            .replace("<!--BMK_HEAD-->", head);
+            .replace("<!--BMK_HEAD-->", head)
+            .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
 
           const file =
             url === "/" ? resolve(outDir, "index.html") : resolve(outDir, `.${url}/index.html`);
@@ -110,6 +127,7 @@ export default function prerender() {
         `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`
       );
 
+      await vite.close();
       console.log(`  bmk-prerender: ${urls.length} routes + sitemap.xml + robots.txt`);
     },
   };
