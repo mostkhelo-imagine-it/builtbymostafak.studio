@@ -100,7 +100,8 @@ export default function prerender() {
             `    <meta name="twitter:card" content="summary_large_image" />`,
           ].join("\n");
 
-          const body = render(url);
+          // Render at the URL the browser will actually have (with its trailing slash).
+          const body = render(canonicalPath(locale, path));
           const html = template
             .replace(/<html[^>]*>/, `<html lang="${locale}" dir="${dir}">`)
             .replace("<!--BMK_HEAD-->", head)
