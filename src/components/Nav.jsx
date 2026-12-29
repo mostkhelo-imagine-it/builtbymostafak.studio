@@ -2,6 +2,11 @@ import { useState, useEffect, useRef } from "react";
 import { NavLink, Link } from "react-router-dom";
 import { useLocale } from "../i18n";
 
+/* The language switcher is hidden for now at Mostafa's request (29 Dec 2026).
+ * The Arabic pages are still built and reachable at /ar. Set this back to true
+ * to show the English/Arabic button again. */
+const SHOW_LANGUAGE_SWITCH = false;
+
 export default function Nav() {
   const [open, setOpen] = useState(false);
   const { t, href, alternateHref, locale } = useLocale();
@@ -67,14 +72,16 @@ export default function Nav() {
               {it.label}
             </NavLink>
           ))}
-          <Link
-            to={alternateHref}
-            className="bmk-link bmk-lang"
-            lang={locale === "ar" ? "en" : "ar"}
-            aria-label={t.ui.switchLabel}
-          >
-            {t.ui.switchTo}
-          </Link>
+          {SHOW_LANGUAGE_SWITCH && (
+            <Link
+              to={alternateHref}
+              className="bmk-link bmk-lang"
+              lang={locale === "ar" ? "en" : "ar"}
+              aria-label={t.ui.switchLabel}
+            >
+              {t.ui.switchTo}
+            </Link>
+          )}
         </div>
 
         <button
@@ -118,15 +125,17 @@ export default function Nav() {
               {it.label}
             </NavLink>
           ))}
-          <Link
-            to={alternateHref}
-            className="bmk-link bmk-lang"
-            lang={locale === "ar" ? "en" : "ar"}
-            style={{ fontSize: 18, marginTop: 12 }}
-            onClick={() => setOpen(false)}
-          >
-            {t.ui.switchTo}
-          </Link>
+          {SHOW_LANGUAGE_SWITCH && (
+            <Link
+              to={alternateHref}
+              className="bmk-link bmk-lang"
+              lang={locale === "ar" ? "en" : "ar"}
+              style={{ fontSize: 18, marginTop: 12 }}
+              onClick={() => setOpen(false)}
+            >
+              {t.ui.switchTo}
+            </Link>
+          )}
         </div>
       )}
     </>
