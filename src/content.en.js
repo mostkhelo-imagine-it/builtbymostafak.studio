@@ -1,4 +1,4 @@
-export const EMAIL = "stepin@builtbymostafak.studio";
+export const EMAIL = "builtbymostafak@gmail.com";
 
 export const ui = {
   nav: {
